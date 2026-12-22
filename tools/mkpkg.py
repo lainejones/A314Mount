@@ -32,6 +32,9 @@ FILES = [
     ("install/PD3",                 "PD3"),
     ("install/mkhdfmount.py",       "mkhdfmount.py"),
     ("README.md",                   "README.md"),
+    ("docs/using.md",                "docs/using.md"),
+    ("docs/how-it-works.md",         "docs/how-it-works.md"),
+    ("docs/a314mount.png",           "docs/a314mount.png"),
     ("LICENSE",                     "LICENSE"),
 ]
 
@@ -43,6 +46,7 @@ def main():
     if os.path.isdir(REL):
         shutil.rmtree(REL)
     os.makedirs(DRAWER)
+    os.makedirs(os.path.join(DRAWER, "docs"))
     for src, dst in FILES:
         shutil.copyfile(os.path.join(ROOT, src), os.path.join(DRAWER, dst))
     shutil.copyfile(os.path.join(ROOT, "install", "A314Mount.info"),
