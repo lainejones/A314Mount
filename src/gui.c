@@ -57,7 +57,7 @@
 #include "amigui.h"
 
 #define GUI_NAME    "A314Mount"
-#define GUI_VERSION "0.1.3"
+#define GUI_VERSION "0.1.4"
 #define PREFS_NAME  "A314Mount.prefs"
 
 /* The custom Pi browser starts here unless BROWSE= says otherwise (Settings >
@@ -72,7 +72,7 @@
 unsigned long __stack = 16000;
 
 static const char verstag[] __attribute__((used)) =
-    "$VER: A314MountGUI " GUI_VERSION " (30.10.2026)";
+    "$VER: A314MountGUI " GUI_VERSION " (21.12.2026)";
 
 struct IntuitionBase *IntuitionBase = NULL;
 struct GfxBase       *GfxBase       = NULL;
@@ -1173,9 +1173,18 @@ static void eventLoop(struct Gui *g)
 int main(void)
 {
     struct Gui g;
+    UWORD *chipImg;
     int rc = 20;
 
     memset(&g, 0, sizeof g);
+
+    /* the blitter draws the folder button, and it only reaches chip memory: with
+     * the image in the program's own (fast) memory the button stayed invisible */
+    chipImg = (UWORD *)AllocMem(sizeof folderImageData, MEMF_CHIP);
+    if (chipImg) {
+        CopyMem(folderImageData, chipImg, sizeof folderImageData);
+        folderImage.ImageData = chipImg;
+    }
 
     IntuitionBase = (struct IntuitionBase *)OpenLibrary("intuition.library", 37);
     GfxBase       = (struct GfxBase *)OpenLibrary("graphics.library", 37);
@@ -1195,6 +1204,7 @@ int main(void)
     }
 
     closeWin(&g);
+    if (chipImg) FreeMem(chipImg, sizeof folderImageData);
     if (GadToolsBase)  CloseLibrary(GadToolsBase);
     if (GfxBase)       CloseLibrary((struct Library *)GfxBase);
     if (IntuitionBase) CloseLibrary((struct Library *)IntuitionBase);

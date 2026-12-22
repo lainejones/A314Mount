@@ -33,9 +33,8 @@ gadget) — it stretches horizontally and the string fields grow with it. It
 opens 440 pixels wide and fits a 640x200 NTSC screen with Topaz 8; if the
 screen font would make it too big, it uses Topaz 8.
 
-**In 0.1.3 the folder button can be invisible** on the Amiga's own screens (OCS, ECS, AGA) when the
-machine has fast memory. Click **Insert** with the Image field empty, or press Amiga-O: both open
-the same browser.
+(Up to 0.1.3 the folder button could be invisible on the Amiga's own screens when the machine has
+fast memory. Fixed in 0.1.4.)
 
 ## Menus (right mouse button)
 
